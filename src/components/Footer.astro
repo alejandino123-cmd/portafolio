@@ -1,0 +1,105 @@
+---
+---
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-column">
+      <h3>Blog de Equipo</h3>
+      <p>Un espacio dedicado a compartir conocimiento sobre tecnología, diseño, desarrollo web e inteligencia artificial.</p>
+    </div>
+    <div class="footer-column">
+      <h3>Navegación</h3>
+      <ul class="footer-links">
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#team">Equipo</a></li>
+        <li><a href="#contact">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h3>Categorías</h3>
+      <ul class="footer-links">
+        <li><a href="#">Diseño</a></li>
+        <li><a href="#">Desarrollo</a></li>
+        <li><a href="#">IA/ML</a></li>
+        <li><a href="#">Opinión</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h3>Síguenos</h3>
+      <ul class="footer-links">
+        <li><a href="#">Twitter</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">GitHub</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Blog de Equipo. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    background: var(--dark-gray);
+    color: var(--white);
+    padding: 3rem 4rem 2rem;
+  }
+
+  .footer-grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 2rem;
+  }
+
+  .footer-column h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .footer-column p {
+    color: #B0B0B0;
+    line-height: 1.6;
+  }
+
+  .footer-links {
+    list-style: none;
+  }
+
+  .footer-links li {
+    margin-bottom: 0.8rem;
+  }
+
+  .footer-links a {
+    color: #B0B0B0;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover {
+    color: var(--primary-cyan);
+  }
+
+  .footer-bottom {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding-top: 2rem;
+    border-top: 1px solid #444;
+    text-align: center;
+    color: #B0B0B0;
+  }
+
+  @media (max-width: 1024px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

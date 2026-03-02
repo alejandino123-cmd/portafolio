@@ -1,0 +1,452 @@
+---
+/**
+ * Layout.astro — Estructura base global
+ * Estética: editorial pastel-crema, tipografía bold, acento rojo coral
+ */
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = "Explorando el futuro de la tecnología y el diseño con IA",
+} = Astro.props;
+
+const navLinks = [
+  { label: "Blog",      href: "/blog"      },
+  { label: "Equipo",    href: "/equipo"    },  // ← ya correcto
+  { label: "Contacto",  href: "/contacto"  },  // ← cambia esto
+];
+---
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content={description} />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⬡</text></svg>" />
+
+  <!-- Fuentes: Clash Display (titulares) + Instrument Sans (cuerpo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <title>{title} — AI Exploration Hub</title>
+
+  <style is:global>
+    /* ══════════════════════════════════════════
+       DESIGN TOKENS — paleta crema-pastel
+    ══════════════════════════════════════════ */
+    :root {
+      /* Fondo principal: crema pastel cálido */
+      --bg:          transparent;
+      --bg-card:     rgba(250, 248, 243, 0.4);
+      --bg-muted:    rgba(235, 229, 217, 0.3);
+
+      /* Texto */
+      --ink:         #1a1916;
+      --ink-mute:    #7a7568;
+      --ink-faint:   #b0a99e;
+
+      /* Acento rojo coral (como en el mockup) */
+      --accent:      #e03a2f;
+      --accent-dark: #b82e24;
+
+      /* Acento secundario turquesa (botón navbar del mockup) */
+      --teal:        #2bb5c8;
+      --teal-dark:   #1f95a6;
+
+      /* Bordes */
+      --border:      #ddd7cc;
+      --border-dark: #c8c0b4;
+
+      /* Tipografía */
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body:    'Outfit', sans-serif;
+
+      /* Misc */
+      --radius-sm:   6px;
+      --radius-md:  14px;
+      --radius-lg:  22px;
+      --radius-xl:  32px;
+      --max-w:      1200px;
+      --shadow-sm:  0 2px 10px rgba(0,0,0,0.06);
+      --shadow-md:  0 8px 30px rgba(0,0,0,0.09);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    html { 
+      scroll-behavior: smooth;
+      min-height: 100%;
+    }
+
+    body {
+      background: linear-gradient(180deg, #ffffff 0%, #f5efe5 50%, #e8dfd0 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; height: auto; display: block; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: 1.5rem;
+    }
+
+    /* ── Botones globales ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.7rem 1.6rem;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn--red {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(224,58,47,0.3);
+    }
+    .btn--red:hover { background: var(--accent-dark); box-shadow: 0 6px 18px rgba(224,58,47,0.4); }
+
+    .btn--teal {
+      background: var(--teal);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(43,181,200,0.3);
+    }
+    .btn--teal:hover { background: var(--teal-dark); }
+
+    .btn--outline {
+      background: transparent;
+      border: 1.5px solid var(--border-dark);
+      color: var(--ink);
+    }
+    .btn--outline:hover { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+  </style>
+</head>
+
+<body>
+
+<!-- ══════════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════════ -->
+<header class="nav">
+  <div class="container nav__inner">
+
+    <!-- Logo -->
+    <a href="/" class="nav__logo" aria-label="Inicio">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      <span class="nav__logo-text">Inicio</span>
+    </a>
+
+    <!-- Links centrales -->
+    <nav class="nav__links" aria-label="Navegación principal">
+      {navLinks.map(l => (
+        <a href={l.href} class="nav__link">{l.label}</a>
+      ))}
+    </nav>
+
+    <!-- Hamburger (móvil) + menú flotante contenidos juntos -->
+    <div class="nav__burger-wrap">
+      <button class="nav__burger" id="navBurger" aria-expanded="false" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- Menú móvil — panel flotante en esquina superior derecha -->
+      <div class="nav__mobile" id="navMobile" hidden role="menu">
+        <!-- Cabecera del panel -->
+        <div class="nav__mobile-header">
+          <span class="nav__mobile-brand">orbit.crew</span>
+          <button class="nav__mobile-close" id="navClose" aria-label="Cerrar menú">✕</button>
+        </div>
+
+        <!-- Links -->
+        <nav>
+          {navLinks.map(l => (
+            <a href={l.href} class="nav__mobile-link" role="menuitem">{l.label}</a>
+          ))}
+        </nav>
+
+        <!-- CTA al final del panel -->
+        <div class="nav__mobile-footer">
+          <a href="#contacto" class="btn btn--teal" style="width:100%;justify-content:center;">Únete</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Contenido de la página -->
+<main id="top">
+  <slot />
+</main>
+
+
+
+</body>
+</html>
+
+<style>
+/* ── NAVBAR ── */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: linear-gradient(90deg, #1a8fa3 0%, #2bb5c8 50%, #5b9fd6 100%);
+  border-bottom: none;
+}
+
+.nav__inner {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.nav__logo-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid rgba(255,255,255,0.3);
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.5);
+  flex-shrink: 0;
+}
+
+.nav__logo-text {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #fff;
+  letter-spacing: -0.01em;
+}
+
+.nav__links {
+  display: flex;
+  gap: 0.25rem;
+  margin-left: auto;
+}
+
+.nav__link {
+  padding: 0.4rem 0.85rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.85);
+  border-radius: 50px;
+  transition: color 0.15s, background 0.15s;
+}
+.nav__link:hover {
+  color: #fff;
+  background: rgba(255,255,255,0.15);
+}
+
+.nav__actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.nav__btn-outline {
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+  background: transparent !important;
+  border: 1.5px solid rgba(255,255,255,0.6) !important;
+  color: #fff !important;
+}
+.nav__btn-outline:hover {
+  background: rgba(255,255,255,0.15) !important;
+  border-color: #fff !important;
+  transform: translateY(-1px);
+}
+
+/* Override btn--teal in navbar to look white */
+.nav__actions .btn--teal {
+  background: #fff;
+  color: var(--teal);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+}
+.nav__actions .btn--teal:hover {
+  background: rgba(255,255,255,0.9);
+}
+
+/* ── Wrapper relativo para anclar el dropdown ── */
+.nav__burger-wrap {
+  position: relative;
+  display: none;    /* solo visible en móvil */
+}
+
+/* ── Botón hamburguesa ── */
+.nav__burger {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: rgba(255,255,255,0.15);
+  border: 1.5px solid rgba(255,255,255,0.4);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  padding: 7px 8px;
+  transition: background 0.15s;
+}
+.nav__burger:hover { background: rgba(255,255,255,0.25); }
+.nav__burger span {
+  display: block;
+  width: 20px; height: 2px;
+  background: #fff;
+  border-radius: 2px;
+  transition: transform 0.2s, opacity 0.2s;
+}
+/* Animación: X cuando está abierto */
+.nav__burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav__burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.nav__burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ── Panel flotante esquina superior derecha ── */
+.nav__mobile {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 240px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.14), 0 4px 12px rgba(0,0,0,0.06);
+  overflow: hidden;
+  /* Animación de apertura */
+  transform-origin: top right;
+  animation: menuOpen 0.18s ease forwards;
+  z-index: 200;
+}
+
+@keyframes menuOpen {
+  from { opacity: 0; transform: scale(0.9) translateY(-8px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Cabecera del panel */
+.nav__mobile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+.nav__mobile-brand {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+.nav__mobile-close {
+  background: var(--bg-muted);
+  border: none;
+  border-radius: 50%;
+  width: 26px; height: 26px;
+  font-size: 0.7rem;
+  cursor: pointer;
+  color: var(--ink-mute);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+.nav__mobile-close:hover { background: var(--border-dark); }
+
+/* Links del panel */
+.nav__mobile nav { padding: 0.4rem 0; }
+.nav__mobile-link {
+  display: block;
+  padding: 0.7rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink-mute);
+  transition: background 0.12s, color 0.12s;
+  border-radius: 0;
+}
+.nav__mobile-link:hover {
+  background: var(--bg-muted);
+  color: var(--ink);
+}
+
+/* Footer del panel */
+.nav__mobile-footer {
+  padding: 0.75rem 1rem 1rem;
+  border-top: 1px solid var(--border);
+}
+
+/* ── RESPONSIVE ── */
+@media (min-width: 768px) {
+  .nav__burger-wrap { display: none !important; }
+}
+
+@media (max-width: 767px) {
+  .nav__links   { display: none; }
+  .nav__actions { display: none; }
+  .nav__burger-wrap { display: block; }
+}
+</style>
+
+<script>
+// ── Navbar burger ──────────────────────────────────────
+const burger  = document.getElementById('navBurger');
+const menu    = document.getElementById('navMobile');
+const closeBtn = document.getElementById('navClose');
+
+function openMenu() {
+  if (menu) menu.hidden = false;
+  burger?.setAttribute('aria-expanded', 'true');
+}
+function closeMenu() {
+  if (menu) menu.hidden = true;
+  burger?.setAttribute('aria-expanded', 'false');
+}
+
+burger?.addEventListener('click', (e) => {
+  e.stopPropagation();
+  menu?.hidden ? openMenu() : closeMenu();
+});
+
+closeBtn?.addEventListener('click', closeMenu);
+
+document.addEventListener('click', (e) => {
+  if (!menu?.hidden && !menu?.contains(e.target as Node) && e.target !== burger) {
+    closeMenu();
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !menu?.hidden) closeMenu();
+});
+
+menu?.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', closeMenu);
+});
+
+// ── Formulario de contacto (Formspree) ────────────
+</script>

@@ -1,0 +1,213 @@
+---
+/**
+ * blog/ai-ml.astro — Página de categoría AI/ML
+ * Muestra solo artículos de inteligencia artificial y machine learning
+ */
+
+import Layout from '../../layouts/Layout.astro';
+import Card from '../../components/Card.astro';
+
+// ══════════════════════════════════════════════════════════════
+// 📝 ARTÍCULOS DE AI/ML
+// ══════════════════════════════════════════════════════════════
+
+const blogPosts = [
+  {
+    title:    "Introducción práctica a Embeddings y RAG",
+    author:   "Sofía Herrera",
+    excerpt:  "Los sistemas RAG (Retrieval-Augmented Generation) permiten que los LLMs respondan con información actualizada. Aquí una guía visual para entenderlos.",
+    date:     "25 Jun 2025",
+    category: "AI/ML",
+    href:     "/blog/intro-embeddings-rag",
+    imageUrl: "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800&q=80",
+    readTime: 10,
+  },
+  // Agrega más artículos de AI/ML aquí
+];
+
+const categories = [
+  { label: "Todas", slug: "/blog" },
+  { label: "Design", slug: "/blog/design" },
+  { label: "Development", slug: "/blog/development" },
+  { label: "AI/ML", slug: "/blog/ai-ml" },
+  { label: "Opinion", slug: "/blog/opinion" },
+];
+---
+
+<Layout title="AI/ML - Blog">
+
+  <!-- ════════════════════════════════
+       HEADER
+  ════════════════════════════════ -->
+  <section class="blog-header">
+    <div class="container">
+      <div class="category-badge">AI/ML</div>
+      <h1 class="blog-header__title"> Artículos de IA & Machine Learning</h1>
+      <p class="blog-header__subtitle">
+        Explora el fascinante mundo de la inteligencia artificial y el aprendizaje automático
+      </p>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+       FILTROS DE CATEGORÍAS
+  ════════════════════════════════ -->
+  <section class="filters-section">
+    <div class="container">
+      <div class="filters">
+        {categories.map(cat => (
+          <a 
+            href={cat.slug}
+            class={`filter-btn ${cat.label === 'AI/ML' ? 'filter-btn--active' : ''}`}
+          >
+            {cat.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+       GRID DE ARTÍCULOS
+  ════════════════════════════════ -->
+  <section class="section">
+    <div class="container">
+      
+      <div class="posts-count">
+        <p>Mostrando {blogPosts.length} artículo{blogPosts.length !== 1 ? 's' : ''} de AI/ML</p>
+      </div>
+      
+      <div class="blog-grid">
+        {blogPosts.map(post => (
+          <Card
+            title={post.title}
+            author={post.author}
+            excerpt={post.excerpt}
+            date={post.date}
+            category={post.category}
+            href={post.href}
+            imageUrl={post.imageUrl}
+            readTime={post.readTime}
+          />
+        ))}
+      </div>
+      
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  /* ──── HEADER ──── */
+  .blog-header {
+    padding: 4rem 0 2rem;
+    text-align: center;
+  }
+
+  .category-badge {
+    display: inline-block;
+    padding: 0.5rem 1.2rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-radius: 50px;
+    margin-bottom: 1rem;
+  }
+
+  .blog-header__title {
+    font-family: var(--font-body);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+    color: var(--ink);
+  }
+
+  .blog-header__subtitle {
+    font-size: 1.1rem;
+    color: var(--ink-mute);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* ──── FILTROS ──── */
+  .filters-section {
+    padding: 2rem 0;
+    background: rgba(240, 239, 234, 0.3);
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    justify-content: center;
+  }
+
+  .filter-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.7rem 1.4rem;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: var(--bg-card);
+    color: var(--ink-mute);
+    border: 1.5px solid var(--border);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+
+  .filter-btn:hover {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+    transform: translateY(-2px);
+  }
+
+  .filter-btn--active {
+    background: var(--teal);
+    color: white;
+    border-color: var(--teal);
+  }
+
+  /* ──── SECCIÓN ──── */
+  .section {
+    padding: 3rem 0 5rem;
+  }
+
+  .posts-count {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .posts-count p {
+    font-size: 0.9rem;
+    color: var(--ink-mute);
+    font-weight: 600;
+  }
+
+  /* ──── GRID ──── */
+  .blog-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  @media (min-width: 640px) {
+    .blog-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .blog-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

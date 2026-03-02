@@ -1,0 +1,535 @@
+
+---
+/**
+ * src/pages/blog/[slug].astro
+ * ─────────────────────────────────────────────────────────────
+ * Página individual de cada artículo del blog.
+ * 
+ * Astro genera una ruta estática por cada post en posts.ts:
+ *   /blog/tendencias-ui-2025
+ *   /blog/fastapi-llm
+ *   /blog/intro-embeddings-rag
+ *   /blog/ia-sobrevaluada
+ *   … (y cualquier artículo que añadas en el futuro)
+ * 
+ * Coloca este archivo en:
+ *   src/pages/blog/[slug].astro
+ * ─────────────────────────────────────────────────────────────
+ */
+
+import Layout from '../../layouts/Layout.astro';
+import { posts, getSlug } from '../../data/posts';
+
+export async function getStaticPaths() {
+  return posts.map(post => ({
+    params: { slug: getSlug(post) },
+    props:  { post },
+  }));
+}
+
+const { post } = Astro.props;
+
+// Artículos relacionados (misma categoría, excluyendo el actual)
+const related = posts
+  .filter(p => p.category === post.category && p.href !== post.href)
+  .slice(0, 3);
+---
+
+<Layout title={post.title} description={post.excerpt}>
+
+  <!-- ════════════════════════════════════════════
+       HERO DEL ARTÍCULO
+  ════════════════════════════════════════════ -->
+  <article class="article">
+
+    <!-- Breadcrumb + meta superior -->
+    <header class="article__header container">
+      <nav class="article__breadcrumb" aria-label="Ruta de navegación">
+        <a href="/blog">Blog</a>
+        <span aria-hidden="true">›</span>
+        <a href={`/blog/${post.category.toLowerCase().replace('/', '-')}`}>{post.category}</a>
+        <span aria-hidden="true">›</span>
+        <span>{post.title}</span>
+      </nav>
+
+      <div class="article__meta-top">
+        <span class="article__category-badge">{post.category}</span>
+        {post.readTime && <span class="article__read-time">⏱ {post.readTime} min de lectura</span>}
+      </div>
+
+      <h1 class="article__title">{post.title}</h1>
+      <p class="article__excerpt">{post.excerpt}</p>
+
+      <div class="article__byline">
+        <span class="article__avatar" aria-hidden="true">
+          {post.author.charAt(0).toUpperCase()}
+        </span>
+        <div class="article__byline-text">
+          <span class="article__author">{post.author}</span>
+          <time class="article__date" datetime={post.date}>{post.date}</time>
+        </div>
+      </div>
+    </header>
+
+    <!-- Imagen destacada -->
+    {post.imageUrl && (
+      <div class="article__cover">
+        <img
+          src={post.imageUrl}
+          alt={`Imagen de portada: ${post.title}`}
+          class="article__cover-img"
+          loading="eager"
+        />
+      </div>
+    )}
+
+    <!-- Contenido principal -->
+    <div class="article__body container">
+      <div class="article__content" set:html={post.content} />
+    </div>
+
+    <!-- Footer del artículo -->
+    <footer class="article__footer container">
+      <div class="article__footer-author">
+        <span class="article__avatar article__avatar--lg" aria-hidden="true">
+          {post.author.charAt(0).toUpperCase()}
+        </span>
+        <div>
+          <p class="article__footer-label">Escrito por</p>
+          <p class="article__footer-name">{post.author}</p>
+        </div>
+      </div>
+
+      <a href="/blog" class="article__back-btn">← Volver al blog</a>
+    </footer>
+
+  </article>
+
+  <!-- ════════════════════════════════════════════
+       ARTÍCULOS RELACIONADOS
+  ════════════════════════════════════════════ -->
+  {related.length > 0 && (
+    <section class="related">
+      <div class="container">
+        <h2 class="related__title">También en {post.category}</h2>
+        <div class="related__grid">
+          {related.map(r => (
+            <a href={r.href} class="related__card">
+              {r.imageUrl && (
+                <div class="related__img-wrap">
+                  <img src={r.imageUrl} alt={r.title} class="related__img" loading="lazy" />
+                </div>
+              )}
+              <div class="related__body">
+                <span class="related__cat">{r.category}</span>
+                <h3 class="related__card-title">{r.title}</h3>
+                <p class="related__excerpt">{r.excerpt}</p>
+                <div class="related__meta">
+                  <span>{r.author}</span>
+                  <span>·</span>
+                  <time>{r.date}</time>
+                  {r.readTime && <><span>·</span><span>{r.readTime} min</span></>}
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+</Layout>
+
+<style>
+  /* ══ ARTÍCULO ══════════════════════════════════════════════════ */
+  .article {
+    padding-bottom: 4rem;
+  }
+
+  /* — Header — */
+  .article__header {
+    padding-top: 3rem;
+    padding-bottom: 2.5rem;
+    max-width: 780px;
+  }
+
+  .article__breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    color: var(--ink-mute);
+    margin-bottom: 1.5rem;
+  }
+  .article__breadcrumb a {
+    color: var(--ink-mute);
+    transition: color 0.15s;
+  }
+  .article__breadcrumb a:hover { color: var(--accent); }
+  .article__breadcrumb span:last-child {
+    color: var(--ink-faint);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 200px;
+  }
+
+  .article__meta-top {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .article__category-badge {
+    display: inline-block;
+    padding: 0.3rem 0.9rem;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-radius: 50px;
+  }
+
+  .article__read-time {
+    font-size: 0.8rem;
+    color: var(--ink-mute);
+    font-weight: 500;
+  }
+
+  .article__title {
+    font-family: var(--font-body);
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+
+  .article__excerpt {
+    font-size: 1.1rem;
+    color: var(--ink-mute);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+    max-width: 680px;
+  }
+
+  .article__byline {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .article__avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .article__avatar--lg {
+    width: 52px;
+    height: 52px;
+    font-size: 1.1rem;
+  }
+
+  .article__byline-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .article__author {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--ink);
+  }
+
+  .article__date {
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+  }
+
+  /* — Imagen de portada — */
+  .article__cover {
+    max-width: 780px;
+    margin: 0 auto 2.5rem;
+    padding-inline: 1.5rem;
+  }
+
+  .article__cover-img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    display: block;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* — Contenido — */
+  .article__body {
+    max-width: 780px;
+  }
+
+  .article__content {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--ink);
+  }
+
+  /* Estilos del HTML del artículo */
+  .article__content :global(h2) {
+    font-family: var(--font-body);
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+    padding-top: 0.5rem;
+    border-top: 2px solid var(--border);
+  }
+
+  .article__content :global(h3) {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-top: 1.75rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .article__content :global(p) {
+    margin-bottom: 1.25rem;
+  }
+
+  .article__content :global(strong) {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .article__content :global(pre) {
+    background: #1a1916;
+    color: #f0ece4;
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--radius-md);
+    overflow-x: auto;
+    font-size: 0.85rem;
+    line-height: 1.65;
+    margin: 1.5rem 0;
+    border: 1px solid #333;
+  }
+
+  .article__content :global(code) {
+    font-family: 'Fira Code', 'Cascadia Code', monospace;
+  }
+
+  /* Inline code (fuera de pre) */
+  .article__content :global(p code),
+  .article__content :global(li code) {
+    background: var(--bg-muted);
+    border: 1px solid var(--border);
+    padding: 0.1em 0.45em;
+    border-radius: 4px;
+    font-size: 0.87em;
+    color: var(--accent-dark);
+  }
+
+  .article__content :global(ul),
+  .article__content :global(ol) {
+    padding-left: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .article__content :global(li) {
+    margin-bottom: 0.4rem;
+  }
+
+  .article__content :global(blockquote) {
+    border-left: 4px solid var(--accent);
+    padding: 0.75rem 1.25rem;
+    margin: 1.5rem 0;
+    background: rgba(224, 58, 47, 0.05);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    color: var(--ink-mute);
+    font-style: italic;
+  }
+
+  .article__content :global(a) {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.15s;
+  }
+  .article__content :global(a:hover) { color: var(--accent-dark); }
+
+  /* — Footer del artículo — */
+  .article__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 2px solid var(--border);
+    max-width: 780px;
+  }
+
+  .article__footer-author {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .article__footer-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+    font-weight: 600;
+    margin-bottom: 0.1rem;
+  }
+
+  .article__footer-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+
+  .article__back-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.65rem 1.4rem;
+    border: 1.5px solid var(--border-dark);
+    border-radius: 50px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--ink);
+    transition: all 0.15s;
+  }
+  .article__back-btn:hover {
+    background: var(--ink);
+    color: var(--bg, #fff);
+    border-color: var(--ink);
+    transform: translateX(-2px);
+  }
+
+  /* ══ RELACIONADOS ══════════════════════════════════════════════ */
+  .related {
+    padding: 3rem 0 5rem;
+    background: rgba(240, 239, 234, 0.3);
+    margin-top: 3rem;
+  }
+
+  .related__title {
+    font-family: var(--font-body);
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    margin-bottom: 1.75rem;
+    color: var(--ink);
+  }
+
+  .related__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .related__grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (min-width: 900px) {
+    .related__grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .related__card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    color: inherit;
+  }
+  .related__card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .related__img-wrap {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--bg-muted);
+  }
+
+  .related__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+  }
+  .related__card:hover .related__img { transform: scale(1.04); }
+
+  .related__body {
+    padding: 1rem 1.1rem 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    flex: 1;
+  }
+
+  .related__cat {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+  }
+
+  .related__card-title {
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  .related__excerpt {
+    font-size: 0.78rem;
+    color: var(--ink-mute);
+    line-height: 1.55;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex: 1;
+  }
+
+  .related__meta {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+    margin-top: auto;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--border);
+  }
+</style>

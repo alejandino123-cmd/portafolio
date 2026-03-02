@@ -1,0 +1,82 @@
+
+---
+---
+
+<header>
+  <nav>
+    <div class="logo">
+      <div class="logo-circle"></div>
+      <span>Blog</span>
+    </div>
+    <ul class="nav-menu">
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#team">Equipo</a></li>
+      <li><a href="#contact">Contacto</a></li>
+    </ul>
+
+  </nav>
+</header>
+
+<style>
+  header {
+    background: var(--primary-cyan);
+    padding: 1.2rem 4rem;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+  }
+
+  nav {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--white);
+    font-size: 1.3rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .logo-circle {
+    width: 28px;
+    height: 28px;
+    background: var(--white);
+    border-radius: 50%;
+  }
+
+  .nav-menu {
+    display: flex;
+    gap: 3rem;
+    list-style: none;
+  }
+
+  .nav-menu a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 1.05rem;
+    font-weight: 500;
+    transition: opacity 0.3s;
+  }
+
+  .nav-menu a:hover {
+    opacity: 0.8;
+  }
+
+  @media (max-width: 768px) {
+    header {
+      padding: 1rem 2rem;
+    }
+
+    .nav-menu {
+      display: none;
+    }
+  }
+</style>

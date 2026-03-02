@@ -1,0 +1,213 @@
+---
+/**
+ * blog/design.astro — Página de categoría Design
+ * Muestra solo artículos de diseño
+ */
+
+import Layout from '../../layouts/Layout.astro';
+import Card from '../../components/Card.astro';
+
+// ══════════════════════════════════════════════════════════════
+// 📝 ARTÍCULOS DE DISEÑO
+// ══════════════════════════════════════════════════════════════
+
+const blogPosts = [
+  {
+    title:    "Cómo la IA está transformando el diseño web en 2025",
+    author:   "Alexia Castro",
+    excerpt:  "Las herramientas generativas como Midjourney y Figma AI han redefinido el flujo de trabajo de diseño. Exploramos qué ha cambiado y qué esperar.",
+    date:     "10 Jun 2025",
+    category: "Design",
+    href:     "/blog/ia-diseno-web",
+    imageUrl: "https://s3.us-east-2.amazonaws.com/mgpanel/1747258919321_6312-ia-programacion-mgpanel-portada-AXF.jpg",
+    readTime: 5,
+  },
+  // Agrega más artículos de Design aquí
+];
+
+const categories = [
+  { label: "Todas", slug: "/blog" },
+  { label: "Design", slug: "/blog/design" },
+  { label: "Development", slug: "/blog/development" },
+  { label: "AI/ML", slug: "/blog/ai-ml" },
+  { label: "Opinion", slug: "/blog/opinion" },
+];
+---
+
+<Layout title="Design - Blog">
+
+  <!-- ════════════════════════════════
+       HEADER
+  ════════════════════════════════ -->
+  <section class="blog-header">
+    <div class="container">
+      <div class="category-badge">Design</div>
+      <h1 class="blog-header__title">Artículos de Diseño</h1>
+      <p class="blog-header__subtitle">
+        Explora nuestros artículos sobre diseño web, UX/UI, herramientas y tendencias
+      </p>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+       FILTROS DE CATEGORÍAS
+  ════════════════════════════════ -->
+  <section class="filters-section">
+    <div class="container">
+      <div class="filters">
+        {categories.map(cat => (
+          <a 
+            href={cat.slug}
+            class={`filter-btn ${cat.label === 'Design' ? 'filter-btn--active' : ''}`}
+          >
+            {cat.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════
+       GRID DE ARTÍCULOS
+  ════════════════════════════════ -->
+  <section class="section">
+    <div class="container">
+      
+      <div class="posts-count">
+        <p>Mostrando {blogPosts.length} artículo{blogPosts.length !== 1 ? 's' : ''} de Design</p>
+      </div>
+      
+      <div class="blog-grid">
+        {blogPosts.map(post => (
+          <Card
+            title={post.title}
+            author={post.author}
+            excerpt={post.excerpt}
+            date={post.date}
+            category={post.category}
+            href={post.href}
+            imageUrl={post.imageUrl}
+            readTime={post.readTime}
+          />
+        ))}
+      </div>
+      
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  /* ──── HEADER ──── */
+  .blog-header {
+    padding: 4rem 0 2rem;
+    text-align: center;
+  }
+
+  .category-badge {
+    display: inline-block;
+    padding: 0.5rem 1.2rem;
+    background: var(--teal);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-radius: 50px;
+    margin-bottom: 1rem;
+  }
+
+  .blog-header__title {
+    font-family: var(--font-body);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+    color: var(--ink);
+  }
+
+  .blog-header__subtitle {
+    font-size: 1.1rem;
+    color: var(--ink-mute);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* ──── FILTROS ──── */
+  .filters-section {
+    padding: 2rem 0;
+    background: rgba(240, 239, 234, 0.3);
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    justify-content: center;
+  }
+
+  .filter-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.7rem 1.4rem;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: var(--bg-card);
+    color: var(--ink-mute);
+    border: 1.5px solid var(--border);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+
+  .filter-btn:hover {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+    transform: translateY(-2px);
+  }
+
+  .filter-btn--active {
+    background: var(--teal);
+    color: white;
+    border-color: var(--teal);
+  }
+
+  /* ──── SECCIÓN ──── */
+  .section {
+    padding: 3rem 0 5rem;
+  }
+
+  .posts-count {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .posts-count p {
+    font-size: 0.9rem;
+    color: var(--ink-mute);
+    font-weight: 600;
+  }
+
+  /* ──── GRID ──── */
+  .blog-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  @media (min-width: 640px) {
+    .blog-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .blog-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

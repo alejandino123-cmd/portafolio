@@ -1,0 +1,203 @@
+---
+/**
+ * Card.astro — Tarjeta de artículo
+ * 
+ * Props:
+ * @prop {string}  title       - Título del artículo
+ * @prop {string}  author      - Autor
+ * @prop {string}  excerpt     - Extracto corto
+ * @prop {string}  date        - Fecha (ej: "15 Jul 2025")
+ * @prop {string}  category    - Categoría
+ * @prop {string}  href        - URL del artículo
+ * @prop {string}  [imageUrl]  - Imagen opcional (ruta: "/images/foto.jpg")
+ * @prop {string}  [imageAlt]  - Alt text de la imagen
+ * @prop {number}  [readTime]  - Minutos de lectura
+ */
+
+interface Props {
+  title:      string;
+  author:     string;
+  excerpt:    string;
+  date:       string;
+  category:   string;
+  href:       string;
+  imageUrl?:  string;
+  imageAlt?:  string;
+  readTime?:  number;
+}
+
+const {
+  title, author, excerpt, date, category, href,
+  imageUrl, imageAlt = "Imagen del artículo", readTime,
+} = Astro.props;
+---
+
+<article class="card">
+  <!-- Imagen -->
+  <a href={href} class="card__img-link" tabindex="-1" aria-hidden="true">
+    <div class="card__img-wrap">
+      {imageUrl
+        ? <img src={imageUrl} alt={imageAlt} class="card__img" loading="lazy" />
+        : (
+            <div class="card__img-placeholder">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="18" rx="3"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <path d="m21 15-5-5L5 21"/>
+              </svg>
+            </div>
+          )
+      }
+      <span class="card__category">{category}</span>
+    </div>
+  </a>
+
+  <!-- Cuerpo -->
+  <div class="card__body">
+    <h3 class="card__title">
+      <a href={href}>{title}</a>
+    </h3>
+    <p class="card__excerpt">{excerpt}</p>
+
+    <div class="card__footer">
+      <div class="card__author-row">
+        <!-- Avatar inicial del autor -->
+        <span class="card__avatar" aria-hidden="true">
+          {author.charAt(0).toUpperCase()}
+        </span>
+        <span class="card__author">{author}</span>
+      </div>
+      <div class="card__meta">
+        <time datetime={date}>{date}</time>
+        {readTime && <span>· {readTime} min</span>}
+      </div>
+    </div>
+  </div>
+</article>
+
+<style>
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* ── Imagen ── */
+  .card__img-link { display: block; }
+  .card__img-wrap {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--bg-muted);
+  }
+  .card__img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .card:hover .card__img { transform: scale(1.05); }
+
+  .card__img-placeholder {
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--border-dark);
+  }
+
+  .card__category {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    background: rgba(26, 25, 22, 0.82);
+    backdrop-filter: blur(6px);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.65rem;
+    border-radius: 50px;
+  }
+
+  /* ── Cuerpo ── */
+  .card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.1rem 1.1rem 1rem;
+    flex: 1;
+  }
+
+  .card__title {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+  }
+  .card__title a { transition: color 0.15s; }
+  .card__title a:hover { color: var(--accent); }
+
+  .card__excerpt {
+    font-size: 0.82rem;
+    color: var(--ink-mute);
+    line-height: 1.6;
+    flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* ── Footer de la tarjeta ── */
+  .card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+    margin-top: auto;
+  }
+
+  .card__author-row {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .card__avatar {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .card__author {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .card__meta {
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+    display: flex;
+    gap: 0.25rem;
+  }
+</style>

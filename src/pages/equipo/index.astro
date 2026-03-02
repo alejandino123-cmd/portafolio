@@ -1,0 +1,139 @@
+
+---
+/**
+ * src/pages/equipo/index.astro
+ * Página principal del equipo — /equipo
+ */
+
+import Layout     from '../../layouts/Layout.astro';
+import TeamMember from '../../components/TeamMember.astro';
+
+const teamMembers = [
+  {
+    name:      "Alexia Castro",
+    role:      "Estudiante de Ciencias de la Computación — 5to ciclo",
+    bio:       "Estudiante de 5to ciclo con habilidades en PHP y MySQL. Desarrollé un sistema de punto de ventas como proyecto académico.",
+    href:      "/team/alexia",
+    avatarUrl: "/images/ChatGPT Image 14 feb 2026, 10_18_59 p.m..png",
+    email:     "alexiacastrojovel05@gmail.com",
+    
+  },
+  {
+    name:      "Laura Melgar",
+    role:      "Estudiante de Ciencias de la Computación — 5to ciclo",
+    bio:       "Estudiante de 5to ciclo con habilidades en PHP y MySQL. He trabajado en una página de foro de debate como proyecto académico.",
+    href:      "/team/laura",
+    avatarUrl: "/images/ChatGPT Image 14 feb 2026, 10_24_38 p.m..png",
+    email:     "lauramelgar381@gmail.com",
+    github:    null,
+    linkedin:  null,
+  },
+  {
+    name:      "Alejandro Andino",
+    role:      "Estudiante de Ciencias de la Computación — 5to ciclo",
+    bio:       "Estudiante de 5to ciclo con habilidades en PHP y MySQL. He trabajado en una página de foro de debate como proyecto académico.",
+    href:      "/team/alejandro",
+    avatarUrl: "/images/ChatGPT Image 14 feb 2026, 10_20_31 p.m..png",
+    email:     "alejandino123@gmail.com",
+    github:    null,
+    linkedin:  null,
+  },
+  {
+    name:      "David Ponce",
+    role:      "Estudiante de Ciencias de la Computación — 5to ciclo",
+    bio:       "Estudiante de 5to ciclo con habilidades en PHP y MySQL. He trabajado en una página de foro de debate como proyecto académico.",
+    href:      "/team/david",
+    avatarUrl: "/images/ChatGPT Image 14 feb 2026, 10_21_52 p.m..png",
+    email:     "daveponce904@gmail.com",
+    github:    null,
+    linkedin:  null,
+  },
+];
+---
+
+<Layout title="Equipo">
+
+  <!-- ── HERO ── -->
+  <section class="team-hero">
+    <div class="container team-hero__inner">
+      <p class="team-hero__eyebrow">✦ Las personas detrás del proyecto</p>
+      <h1 class="team-hero__title">Conoce al <em>equipo</em></h1>
+      <p class="team-hero__subtitle">
+        Somos cuatro desarrolladores apasionados por la tecnología,
+        el diseño y la inteligencia artificial.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── GRID ── -->
+  <section class="team-section">
+    <div class="container">
+      <div class="team-grid">
+        {teamMembers.map(member => (
+          <TeamMember
+            name={member.name}
+            role={member.role}
+            bio={member.bio}
+            href={member.href}
+            avatarUrl={member.avatarUrl}
+            email={member.email ?? undefined}
+            github={member.github ?? undefined}
+            linkedin={member.linkedin ?? undefined}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  .team-hero {
+    padding-block: 5rem 3rem;
+    text-align: center;
+  }
+  .team-hero__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+  .team-hero__eyebrow {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--teal);
+    border: 1px solid var(--teal);
+    padding: 0.3rem 0.9rem;
+    border-radius: 50px;
+  }
+  .team-hero__title {
+    font-family: var(--font-body);
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .team-hero__title em {
+    font-style: normal;
+    color: var(--teal);
+  }
+  .team-hero__subtitle {
+    font-size: 1rem;
+    color: var(--ink-mute);
+    line-height: 1.7;
+    max-width: 480px;
+  }
+
+  .team-section { padding-block: 1rem 6rem; }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  @media (min-width: 480px)  { .team-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .team-grid { grid-template-columns: repeat(4, 1fr); } }
+</style>

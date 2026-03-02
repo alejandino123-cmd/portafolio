@@ -1,0 +1,114 @@
+---
+/**
+ * src/pages/blog/index.astro — Listado del blog
+ */
+
+import Layout from '../../layouts/Layout.astro';
+import Card   from '../../components/Card.astro';
+
+const blogPosts = [
+  {
+    title:    "Cómo la IA está transformando el diseño web en 2025",
+    author:   "Alexia Castro",
+    excerpt:  "Las herramientas generativas como Midjourney y Figma AI han redefinido el flujo de trabajo de diseño. Exploramos qué ha cambiado y qué esperar.",
+    date:     "10 Jun 2025",
+    category: "Design",
+    imageUrl: "/images/1747258919321_6312-ia-programacion-mgpanel-portada-AXF.jpg",
+    href:     "/blog/ia-diseno-web",
+    readTime: 5,
+  },
+  {
+    title:    "Construyendo APIs con FastAPI y modelos de lenguaje",
+    author:   "Laura Melgar",
+    excerpt:  "FastAPI es un marco web moderno, rápido (de alto rendimiento) para crear API con Python basadas en sugerencias de tipos estándar de Python.",
+    date:     "18 Jun 2025",
+    category: "Development",
+    imageUrl: "/images/apifirst1.webp",
+    href:     "/blog/fastapi-llm",
+    readTime: 8,
+  },
+  {
+    title:    "Introducción práctica a Embeddings y RAG",
+    author:   "Alejandro Andino",
+    excerpt:  "Los sistemas RAG (Retrieval-Augmented Generation) permiten que los LLMs respondan con información actualizada. Aquí una guía visual para entenderlos.",
+    date:     "25 Jun 2025",
+    category: "AI/ML",
+    imageUrl: "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800&q=80",
+    href:     "/blog/embeddings-rag",
+    readTime: 10,
+  },
+  {
+    title:    "Opinión: ¿Está la IA sobrevaluada en el mundo creativo?",
+    author:   "David Ponce",
+    excerpt:  "Un ensayo crítico sobre las expectativas vs. la realidad del impacto de la IA generativa en las industrias creativas durante los últimos dos años.",
+    date:     "30 Jun 2025",
+    category: "Opinion",
+    imageUrl: "/images/limites_ia.jpg",
+    href:     "/blog/ia-mundo-creativo",
+    readTime: 6,
+  },
+];
+---
+
+<Layout title="Blog">
+
+  <section class="section" aria-labelledby="blog-heading">
+    <div class="container">
+
+      <div class="section__header">
+        <h2 id="blog-heading" class="section__title">Todos los artículos</h2>
+      </div>
+
+      <div class="blog-grid">
+        {blogPosts.map(post => (
+          <Card
+            title={post.title}
+            author={post.author}
+            excerpt={post.excerpt}
+            date={post.date}
+            category={post.category}
+            href={post.href}
+            imageUrl={post.imageUrl}
+            readTime={post.readTime}
+          />
+        ))}
+      </div>
+
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  .section { padding-block: 4rem; }
+
+  .section__header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .section__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+
+  .blog-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .blog-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (min-width: 1024px) {
+    .blog-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>

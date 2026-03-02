@@ -1,0 +1,257 @@
+---
+/**
+ * TeamMember.astro — Tarjeta + modal rápido. El botón navega a /equipo/[slug]
+ *
+ * Props:
+ * @prop {string}   name        - Nombre completo
+ * @prop {string}   role        - Rol en el proyecto
+ * @prop {string}   bio         - Bio corta (1-2 oraciones)
+ * @prop {string}   href        - URL de perfil  ej: "/equipo/ana-garcia"
+ * @prop {string}   [avatarUrl] - Ruta a la foto (/avatars/nombre.jpg)
+ * @prop {string[]} [skills]    - Lista de habilidades/tecnologías (opcional)
+ * @prop {string}   [email]     - Correo electrónico (opcional)
+ * @prop {string}   [github]    - URL de GitHub (opcional)
+ * @prop {string}   [linkedin]  - URL de LinkedIn (opcional)
+ */
+
+interface Props {
+  name:       string;
+  role:       string;
+  bio:        string;
+  href:       string;
+  avatarUrl?: string;
+  skills?:    string[];
+  email?:     string;
+  github?:    string;
+  linkedin?:  string;
+}
+
+const { name, role, bio, href, avatarUrl, skills, email, github, linkedin } = Astro.props;
+
+const initials = name.split(" ").slice(0, 2).map(n => n[0]).join("").toUpperCase();
+const modalId  = `modal-${name.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "")}`;
+---
+
+<!-- ── TARJETA ── -->
+<article
+  class="member"
+  role="button"
+  tabindex="0"
+  aria-haspopup="dialog"
+  aria-controls={modalId}
+  data-modal={modalId}
+>
+  <div class="member__top">
+    {avatarUrl
+      ? <img src={avatarUrl} alt={`Foto de ${name}`} class="member__photo" loading="lazy" />
+      : <div class="member__initials" aria-hidden="true">{initials}</div>
+    }
+  </div>
+  <div class="member__body">
+    <span class="member__name">{name}</span>
+    <span class="member__role">{role}</span>
+    <p class="member__bio">{bio}</p>
+    <span class="member__link">Ver perfil →</span>
+  </div>
+</article>
+
+<!-- ── MODAL (vista rápida) ── -->
+<div id={modalId} class="modal" role="dialog" aria-modal="true" aria-label={`Perfil de ${name}`} hidden>
+  <div class="modal__backdrop"></div>
+  <div class="modal__panel">
+
+    <button class="modal__close" data-close aria-label="Cerrar perfil">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="2" y1="2" x2="16" y2="16"/><line x1="16" y1="2" x2="2" y2="16"/>
+      </svg>
+    </button>
+
+    <div class="modal__header">
+      {avatarUrl
+        ? <img src={avatarUrl} alt={`Foto de ${name}`} class="modal__photo" />
+        : <div class="modal__initials" aria-hidden="true">{initials}</div>
+      }
+      <div class="modal__meta">
+        <h2 class="modal__name">{name}</h2>
+        <span class="modal__role">{role}</span>
+      </div>
+    </div>
+
+    <div class="modal__body">
+      <p class="modal__bio">{bio}</p>
+
+      {skills && skills.length > 0 && (
+        <div class="modal__section">
+          <h3 class="modal__section-title">Habilidades</h3>
+          <div class="modal__skills">
+            {skills.map(skill => <span class="modal__skill">{skill}</span>)}
+          </div>
+        </div>
+      )}
+
+      {(email || github || linkedin) && (
+        <div class="modal__section">
+          <h3 class="modal__section-title">Contacto</h3>
+          <div class="modal__contacts">
+            {email && (
+              <a href={`mailto:${email}`} class="modal__contact-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                {email}
+              </a>
+            )}
+            {github && (
+              <a href={github} target="_blank" rel="noopener noreferrer" class="modal__contact-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                GitHub
+              </a>
+            )}
+            {linkedin && (
+              <a href={linkedin} target="_blank" rel="noopener noreferrer" class="modal__contact-link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                LinkedIn
+              </a>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+
+    <!-- Link real → navega a la página de perfil -->
+    <div class="modal__footer">
+      <a href={href} class="modal__profile-btn">
+        Ver perfil completo →
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<style>
+  .member {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem 1.25rem;
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center; gap: 0.75rem; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    user-select: none; -webkit-tap-highlight-color: transparent;
+  }
+  .member:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .member:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  .member__photo, .member__initials {
+    width: 80px; height: 80px; border-radius: 50%;
+    object-fit: cover; border: 3px solid var(--bg-muted); transition: border-color 0.2s;
+  }
+  .member:hover .member__photo, .member:hover .member__initials { border-color: var(--accent); }
+  .member__initials {
+    display: flex; align-items: center; justify-content: center;
+    background: var(--ink); color: var(--bg);
+    font-size: 1.3rem; font-weight: 700; letter-spacing: 0.04em;
+  }
+
+  .member__body { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; }
+  .member__name { font-family: var(--font-body); font-weight: 700; font-size: 1rem; }
+  .member__role { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 0.15rem; }
+  .member__bio  { font-size: 0.8rem; color: var(--ink-mute); line-height: 1.55; max-width: 200px; }
+  .member__link { margin-top: 0.4rem; font-size: 0.78rem; font-weight: 600; color: var(--ink-mute); transition: color 0.15s; }
+  .member:hover .member__link { color: var(--accent); }
+
+  /* MODAL */
+  .modal { position: fixed; inset: 0; z-index: 9998; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+  .modal[hidden] { display: none; }
+  .modal.is-open .modal__backdrop { animation: fade-in 0.22s ease forwards; }
+  .modal.is-open .modal__panel    { animation: slide-up 0.28s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+
+  @keyframes fade-in  { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slide-up { from { opacity: 0; transform: translateY(24px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+  .modal__backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.45); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); cursor: pointer; }
+
+  .modal__panel {
+    position: relative; z-index: 1; background: var(--bg-card);
+    border: 1px solid var(--border); border-radius: 20px;
+    width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto;
+    box-shadow: 0 24px 64px rgba(0,0,0,0.18); display: flex; flex-direction: column;
+  }
+
+  .modal__close {
+    position: absolute; top: 1rem; right: 1rem;
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 1.5px solid var(--border); background: var(--bg-card); color: var(--ink-mute);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all 0.15s; z-index: 2;
+  }
+  .modal__close:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  .modal__header { display: flex; align-items: center; gap: 1.25rem; padding: 2rem 1.75rem 1.25rem; border-bottom: 1px solid var(--border); }
+
+  .modal__photo, .modal__initials {
+    flex-shrink: 0; width: 80px; height: 80px; border-radius: 50%;
+    object-fit: cover; border: 3px solid var(--bg-muted);
+  }
+  .modal__initials {
+    display: flex; align-items: center; justify-content: center;
+    background: var(--ink); color: var(--bg); font-size: 1.5rem; font-weight: 700;
+  }
+
+  .modal__meta { display: flex; flex-direction: column; gap: 0.3rem; }
+  .modal__name { font-family: var(--font-body); font-size: 1.25rem; font-weight: 800; letter-spacing: -0.01em; margin: 0; line-height: 1.2; }
+  .modal__role { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); }
+
+  .modal__body { padding: 1.25rem 1.75rem; display: flex; flex-direction: column; gap: 1.25rem; }
+  .modal__bio  { font-size: 0.88rem; line-height: 1.7; color: var(--ink); margin: 0; }
+
+  .modal__section-title { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-mute); margin: 0 0 0.6rem; }
+  .modal__skills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .modal__skill  { padding: 0.3rem 0.75rem; font-size: 0.75rem; font-weight: 600; background: var(--bg-muted); border: 1px solid var(--border); border-radius: 50px; color: var(--ink); }
+
+  .modal__contacts     { display: flex; flex-direction: column; gap: 0.5rem; }
+  .modal__contact-link { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.82rem; font-weight: 500; color: var(--ink-mute); transition: color 0.15s; text-decoration: none; }
+  .modal__contact-link:hover { color: var(--accent); }
+
+  .modal__footer { padding: 1rem 1.75rem 1.5rem; border-top: 1px solid var(--border); }
+  .modal__profile-btn {
+    display: inline-flex; align-items: center;
+    padding: 0.65rem 1.4rem;
+    background: var(--ink, #1a1814); color: #ffffff;
+    font-size: 0.82rem; font-weight: 700;
+    border-radius: 50px; text-decoration: none;
+    transition: background 0.15s, transform 0.15s;
+    letter-spacing: 0.01em;
+  }
+  .modal__profile-btn:hover { background: var(--accent, #c84b2f); color: #ffffff; transform: translateX(2px); }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+
+    // Abrir modal
+    document.querySelectorAll<HTMLElement>(".member[data-modal]").forEach(card => {
+      const openModal = () => {
+        const modal = document.getElementById(card.dataset.modal!);
+        if (!modal) return;
+        modal.removeAttribute("hidden");
+        requestAnimationFrame(() => modal.classList.add("is-open"));
+        document.body.style.overflow = "hidden";
+        modal.querySelector<HTMLElement>(".modal__close")?.focus();
+      };
+      card.addEventListener("click", openModal);
+      card.addEventListener("keydown", (e: KeyboardEvent) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModal(); }
+      });
+    });
+
+    // Cerrar modal
+    document.querySelectorAll<HTMLElement>(".modal").forEach(modal => {
+      const closeModal = () => {
+        modal.classList.remove("is-open");
+        modal.setAttribute("hidden", "");
+        document.body.style.overflow = "";
+      };
+      modal.querySelectorAll("[data-close]").forEach(el => el.addEventListener("click", closeModal));
+    });
+
+  });
+</script>

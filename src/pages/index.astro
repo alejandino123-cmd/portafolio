@@ -1,0 +1,310 @@
+
+---
+/**
+ * src/pages/index.astro — Página principal del AI Exploration Hub
+ */
+
+import Layout      from '../layouts/Layout.astro';
+import Card        from '../components/Card.astro';
+import TeamMember  from '../components/TeamMember.astro';
+import { posts }   from '../data/posts';
+
+const teamMembers = [
+  {
+    name:      "Alexia Castro",
+    role:      "Estudiante de Ciencias de la Computación — 5to ciclo",
+    bio:       "Estudiante de 5to ciclo con habilidades en PHP y MySQL. Desarrollé un sistema de punto de ventas como proyecto académico.",
+    href:      "/team/alexia",
+    email:     "alexiacastrojovel05@gmail.com",
+    avatarUrl: "/images/ChatGPT Image 14 feb 2026, 10_18_59 p.m..png",
+  },
+  {
+    name:      "Laura Melgar",
+    role:      "Estudiante de Ciencias de la Computación — 5to ciclo",
+    bio:       "Estudiante de 5to ciclo con habilidades en PHP y MySQL. He trabajado en una página de foro de debate como proyecto académico.",
+    href:      "/team/laura",
+    email:     "lauramelgar381@gmail.com",
+    avatarUrl: "/images/ChatGPT Image 14 feb 2026, 10_24_38 p.m..png",
+  },
+  {
+    name:      "Alejandro Andino",
+    role:      "Estudiante de Ciencias de la Computación — 5to ciclo",
+    bio:       "Estudiante de 5to ciclo con habilidades en PHP y MySQL. He trabajado en una página de foro de debate como proyecto académico.",
+    href:      "/team/alejandro",
+    email:     "alejandino123@gmail.com",
+    avatarUrl: "/images/ChatGPT Image 14 feb 2026, 10_20_31 p.m..png",
+  },
+  {
+    name:      "David Ponce",
+    role:      "Estudiante de Ciencias de la Computación — 5to ciclo",
+    bio:       "Estudiante de 5to ciclo con habilidades en PHP y MySQL. He trabajado en una página de foro de debate como proyecto académico.",
+    href:      "/team/david",
+    email:     "daveponce904@gmail.com",
+    avatarUrl: "/images/ChatGPT Image 14 feb 2026, 10_21_52 p.m..png",
+  },
+];
+---
+
+<Layout title="Inicio">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <div class="hero__badge">✦ Tecnología · Diseño · IA</div>
+        <h1 id="hero-title" class="hero__title">
+          Bienvenido a nuestro<br />
+          <em>Blog de Equipo</em>
+        </h1>
+        <p class="hero__subtitle">
+          Somos un equipo de 4 profesionales apasionados por la
+          tecnología, desarrollo web, diseño y la IA.
+          Compartimos conocimientos, experiencias y proyectos.
+        </p>
+        <div class="hero__ctas">
+          <a href="/blog" class="btn btn--teal">Ver Blog</a>
+          <a href="#equipo" class="btn btn--outline-dark">Conocer al equipo</a>
+        </div>
+      </div>
+      <div class="hero__shapes" aria-hidden="true">
+        <div class="shape shape--lg"></div>
+        <div class="shape shape--md"></div>
+        <div class="shape shape--sm"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÚLTIMOS ARTÍCULOS -->
+  <section class="section" aria-labelledby="articles-heading">
+    <div class="container">
+      <div class="section__header">
+        <h2 id="articles-heading" class="section__title">Últimos artículos</h2>
+        <a href="/blog" class="section__link">Ver todos →</a>
+      </div>
+      <div class="blog-grid">
+        {posts.map(post => (
+          <Card
+            title={post.title}
+            author={post.author}
+            excerpt={post.excerpt}
+            date={post.date}
+            category={post.category}
+            href={post.href}
+            imageUrl={post.imageUrl}
+            readTime={post.readTime}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPO -->
+  <section id="equipo" class="section" aria-labelledby="team-heading">
+    <div class="container">
+      <div class="section__header">
+        <h2 id="team-heading" class="section__title">Conoce al equipo</h2>
+        <p class="section__subtitle">Las personas detrás de cada artículo y proyecto.</p>
+      </div>
+      <div class="team-grid">
+        {teamMembers.map(member => (
+          <TeamMember
+            name={member.name}
+            role={member.role}
+            bio={member.bio}
+            href={member.href}
+            avatarUrl={member.avatarUrl}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  /* HERO */
+  .hero {
+    background: transparent;
+    padding-block: 5rem 4.5rem;
+    overflow: hidden;
+  }
+  .hero__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+  }
+  .hero__content {
+    flex: 1;
+    max-width: 560px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .hero__badge {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--teal);
+    border: 1px solid var(--teal);
+    padding: 0.3rem 0.9rem;
+    border-radius: 50px;
+    width: fit-content;
+  }
+  .hero__title {
+    font-family: var(--font-body);
+    font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .hero__title em {
+    font-style: normal;
+    color: var(--teal);
+  }
+  .hero__subtitle {
+    font-size: 1rem;
+    color: var(--ink-mute);
+    line-height: 1.7;
+    max-width: 460px;
+  }
+  .hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+  .btn--outline-dark {
+    background: transparent;
+    border: 1.5px solid var(--teal);
+    color: var(--teal);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.7rem 1.6rem;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn--outline-dark:hover {
+    background: var(--teal);
+    color: #fff;
+    transform: translateY(-1px);
+  }
+
+  /* FORMAS */
+  .hero__shapes {
+    flex: 1;
+    position: relative;
+    height: 380px;
+    max-width: 520px;
+  }
+  .shape {
+    position: absolute;
+    border-radius: 20px;
+    background: linear-gradient(135deg, var(--teal) 0%, #5b9fd6 100%);
+  }
+  .shape--lg {
+    width: 220px; height: 220px;
+    top: 10px; left: 60px;
+    opacity: 0.85; border-radius: 28px;
+    animation: float1 5s ease-in-out infinite;
+  }
+  .shape--md {
+    width: 155px; height: 155px;
+    bottom: 30px; right: 30px;
+    opacity: 0.7; border-radius: 22px;
+    background: linear-gradient(135deg, #7bb8e8 0%, var(--teal) 100%);
+    animation: float2 6s ease-in-out infinite;
+  }
+  .shape--sm {
+    width: 100px; height: 100px;
+    bottom: 60px; left: 110px;
+    opacity: 0.45; border-radius: 16px;
+    background: linear-gradient(135deg, #b8dff0 0%, #7ecfdf 100%);
+    animation: float3 7s ease-in-out infinite;
+  }
+  @keyframes float1 {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50%       { transform: translateY(-14px) rotate(2deg); }
+  }
+  @keyframes float2 {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50%       { transform: translateY(-10px) rotate(-3deg); }
+  }
+  @keyframes float3 {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50%       { transform: translateY(-18px) rotate(4deg); }
+  }
+
+  /* SECCIONES */
+  .section { padding-block: 4rem; }
+  .section__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+  .section__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+  .section__subtitle {
+    font-size: 0.9rem;
+    color: var(--ink-mute);
+    margin-top: 0.25rem;
+    flex-basis: 100%;
+  }
+  .section__link {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    transition: opacity 0.15s;
+  }
+  .section__link:hover { opacity: 0.7; }
+
+  /* GRIDS */
+  .blog-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .team-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero__inner { flex-direction: column; }
+    .hero__shapes { height: 240px; width: 100%; }
+    .shape--lg { width: 150px; height: 150px; left: 30px; top: 5px; }
+    .shape--md { width: 110px; height: 110px; right: 20px; bottom: 10px; }
+    .shape--sm { width: 70px; height: 70px; left: 80px; bottom: 20px; }
+  }
+  @media (min-width: 480px) {
+    .team-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 640px) {
+    .blog-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 1024px) {
+    .blog-grid { grid-template-columns: repeat(4, 1fr); }
+    .team-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>

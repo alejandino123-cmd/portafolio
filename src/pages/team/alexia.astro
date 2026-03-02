@@ -1,0 +1,232 @@
+---
+/**
+ * team/alexia.astro — Página de perfil de Alexia Castro
+ */
+
+import Layout from '../../layouts/Layout.astro';
+
+const member = {
+  name: "Alexia Castro",
+  role: "Estudiante de Ciencias de la Computación — 5to ciclo",
+  avatarUrl: "/images/ChatGPT Image 14 feb 2026, 10_18_59 p.m..png",
+  github: "https://github.com/AlecastroJovel",
+
+  bio: `Soy estudiante de 5to ciclo de Ciencias de la Computación. He trabajado en proyectos académicos como un sistema de punto de ventas con PHP y un proyecto con Arduino para invernadero automatizado.`,
+
+  especialidades: [
+    "Desarrollo web con PHP",
+    "Diseño de bases de datos con MySQL",
+    "Sistemas embebidos con Arduino",
+    "Automatización con sensores",
+    "HTML5 y CSS3",
+  ],
+
+  habilidades: [
+    "PHP",
+    "MySQL",
+    "HTML5 / CSS3",
+    "JavaScript básico",
+    "Bootstrap",
+    "Arduino",
+    "C++",
+  ],
+
+  experiencia: [
+    {
+      cargo: "Proyecto académico — Invernadero Automatizado con Arduino",
+      empresa: "Universidad",
+      periodo: "2025",
+      descripcion: "Sistema con Arduino que detecta si la tierra está seca mediante un sensor de humedad. Cuando el nivel de humedad baja del umbral, activa automáticamente una bomba de agua para regar las plantas del invernadero."
+    },
+    {
+      cargo: "Proyecto académico — Sistema de Punto de Ventas",
+      empresa: "Universidad",
+      periodo: "2025",
+      descripcion: "Desarrollo de un sistema de punto de ventas con PHP y MySQL que incluye gestión de productos, registro de ventas, control de inventario y generación de reportes básicos."
+    }
+  ],
+
+  proyectos: [
+    {
+      nombre: "Invernadero Automatizado con Arduino",
+      descripcion: "Sistema con Arduino que usa un sensor de humedad para detectar si la tierra está seca. Cuando detecta sequedad, activa automáticamente una bomba de agua para regar las plantas. Proyecto académico de electrónica y programación.",
+      tecnologias: ["Arduino", "C++", "Sensor de humedad", "Bomba de agua", "Electronica"]
+    },
+    {
+      nombre: "Sistema de Punto de Ventas",
+      descripcion: "Aplicación web con PHP y MySQL para gestionar ventas, inventario y productos. Proyecto académico de 5to ciclo.",
+      tecnologias: ["PHP", "MySQL", "HTML5", "CSS3", "Bootstrap"]
+    }
+  ],
+
+  educacion: [
+    {
+      titulo: "Ciencias de la Computación — 5to ciclo",
+      institucion: "Universidad",
+      año: "En curso"
+    }
+  ],
+};
+---
+
+<Layout title={`${member.name} - Equipo`}>
+  
+  <section class="profile-hero">
+    <div class="container">
+      
+      <nav class="breadcrumb">
+        <a href="/">Inicio</a>
+        <span>→</span>
+        <a href="/#equipo">Equipo</a>
+        <span>→</span>
+        <span>{member.name}</span>
+      </nav>
+
+      <div class="profile-hero__content">
+        
+        <div class="profile-hero__avatar">
+          <img src={member.avatarUrl} alt={member.name} />
+        </div>
+
+        <div class="profile-hero__info">
+          <h1 class="profile-hero__name">{member.name}</h1>
+          <p class="profile-hero__role">{member.role}</p>
+          
+          
+            
+            <a href={member.github} target="_blank" rel="noopener noreferrer" class="social-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+              </svg>
+              GitHub
+            </a>
+            <a href="/cv-alexia.pdf" download="CV-Alexia-Castro.pdf" class="social-btn social-btn--cv">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              Descargar CV
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-bio">
+        <p>{member.bio}</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">💼 Especialidades</h2>
+      <div class="especialidades-grid">
+        {member.especialidades.map(esp => (
+          <div class="especialidad-item">
+            <span class="check-icon">✓</span>
+            <span>{esp}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <h2 class="section-title">🛠️ Habilidades Técnicas</h2>
+      <div class="skills-grid">
+        {member.habilidades.map(skill => (
+          <div class="skill-badge">{skill}</div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">💼 Experiencia Profesional</h2>
+      <div class="timeline">
+        {member.experiencia.map(exp => (
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+              <h3 class="timeline-cargo">{exp.cargo}</h3>
+              <p class="timeline-empresa">{exp.empresa}</p>
+              <p class="timeline-periodo">{exp.periodo}</p>
+              <p class="timeline-descripcion">{exp.descripcion}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+
+</Layout>
+
+<style>
+  .profile-hero { padding: 3rem 0; }
+  .breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; margin-bottom: 2rem; color: var(--ink-mute); }
+  .breadcrumb a { color: var(--teal); transition: opacity 0.2s; }
+  .breadcrumb a:hover { opacity: 0.7; }
+  .profile-hero__content { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2rem; margin-bottom: 3rem; }
+  .profile-hero__avatar { width: 200px; height: 200px; border-radius: 50%; overflow: hidden; border: 5px solid var(--teal); box-shadow: 0 10px 40px rgba(0,0,0,0.15); }
+  .profile-hero__avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .profile-hero__name { font-family: var(--font-body); font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.5rem; color: var(--ink); }
+  .profile-hero__role { font-size: 1.2rem; color: var(--teal); font-weight: 600; margin-bottom: 1.5rem; }
+  .profile-hero__social { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+  .social-btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.3rem; background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 50px; font-size: 0.85rem; font-weight: 600; color: var(--ink); transition: all 0.2s; }
+  .social-btn:hover { background: var(--teal); color: white; border-color: var(--teal); transform: translateY(-2px); }
+  .social-btn--cv { border-color: var(--teal); color: var(--teal); }
+  .social-btn--cv:hover { background: var(--teal); color: white; }
+  .profile-bio { max-width: 800px; margin: 0 auto; padding: 2rem; background: var(--bg-card); border-radius: var(--radius-lg); border: 1px solid var(--border); }
+  .profile-bio p { font-size: 1.05rem; line-height: 1.8; color: var(--ink); }
+  .section { padding: 4rem 0; }
+  .section--alt { background: rgba(240, 239, 234, 0.3); }
+  .section-title { font-family: var(--font-body); font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; text-align: center; margin-bottom: 2.5rem; color: var(--ink); }
+  .especialidades-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; max-width: 900px; margin: 0 auto; }
+  .especialidad-item { display: flex; align-items: flex-start; gap: 1rem; padding: 1.2rem; background: var(--bg-card); border-radius: var(--radius-md); border: 1px solid var(--border); font-size: 0.95rem; line-height: 1.6; }
+  .check-icon { flex-shrink: 0; width: 24px; height: 24px; background: var(--teal); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; }
+  .skills-grid { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; max-width: 900px; margin: 0 auto; }
+  .skill-badge { padding: 0.7rem 1.4rem; background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 50px; font-size: 0.9rem; font-weight: 600; color: var(--ink); transition: all 0.2s; }
+  .skill-badge:hover { background: var(--teal); color: white; border-color: var(--teal); transform: translateY(-2px); }
+  .timeline { max-width: 800px; margin: 0 auto; position: relative; padding-left: 2.5rem; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--border); }
+  .timeline-item { position: relative; margin-bottom: 2.5rem; }
+  .timeline-marker { position: absolute; left: -2.5rem; top: 0.5rem; width: 14px; height: 14px; background: var(--teal); border-radius: 50%; border: 3px solid var(--bg); box-shadow: 0 0 0 2px var(--teal); }
+  .timeline-content { background: var(--bg-card); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border); }
+  .timeline-cargo { font-size: 1.15rem; font-weight: 700; color: var(--ink); margin-bottom: 0.3rem; }
+  .timeline-empresa { font-size: 1rem; color: var(--teal); font-weight: 600; margin-bottom: 0.3rem; }
+  .timeline-periodo { font-size: 0.85rem; color: var(--ink-mute); margin-bottom: 1rem; }
+  .timeline-descripcion { font-size: 0.95rem; line-height: 1.7; color: var(--ink-mute); }
+  .proyectos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto; }
+  .proyecto-card { padding: 2rem; background: var(--bg-card); border-radius: var(--radius-lg); border: 1px solid var(--border); transition: all 0.3s; }
+  .proyecto-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .proyecto-nombre { font-size: 1.2rem; font-weight: 700; color: var(--ink); margin-bottom: 0.8rem; }
+  .proyecto-descripcion { font-size: 0.95rem; line-height: 1.6; color: var(--ink-mute); margin-bottom: 1.2rem; }
+  .proyecto-tech { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tech-tag { padding: 0.4rem 0.9rem; background: rgba(43, 181, 200, 0.1); color: var(--teal); border-radius: 50px; font-size: 0.75rem; font-weight: 600; }
+  .educacion-list { max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.5rem; }
+  .educacion-item { padding: 1.5rem; background: var(--bg-card); border-radius: var(--radius-md); border: 1px solid var(--border); }
+  .educacion-titulo { font-size: 1.1rem; font-weight: 700; color: var(--ink); margin-bottom: 0.3rem; }
+  .educacion-institucion { font-size: 0.95rem; color: var(--teal); font-weight: 600; margin-bottom: 0.3rem; }
+  .educacion-año { font-size: 0.85rem; color: var(--ink-mute); }
+  .articulos-list { max-width: 800px; margin: 0 auto; }
+  .articulo-item { padding: 1.5rem; background: var(--bg-card); border-radius: var(--radius-md); border: 1px solid var(--border); }
+  .articulo-categoria { display: inline-block; padding: 0.3rem 0.8rem; background: var(--teal); color: white; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; border-radius: 50px; margin-bottom: 0.8rem; }
+  .articulo-titulo { font-size: 1.1rem; font-weight: 700; color: var(--ink); margin-bottom: 0.5rem; }
+  .articulo-fecha { font-size: 0.85rem; color: var(--ink-mute); }
+  .cta-section { padding: 5rem 0; background: var(--ink); }
+  .cta-box { text-align: center; max-width: 700px; margin: 0 auto; }
+  .cta-title { font-family: var(--font-body); font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; color: var(--bg); margin-bottom: 1rem; }
+  .cta-subtitle { font-size: 1.1rem; color: var(--bg-muted); margin-bottom: 2rem; }
+  .cta-buttons { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+  .btn--outline { background: transparent; border: 2px solid var(--bg); color: var(--bg); }
+  .btn--outline:hover { background: var(--bg); color: var(--ink); }
+  @media (min-width: 768px) {
+    .profile-hero__content { flex-direction: row; text-align: left; align-items: flex-start; }
+    .profile-hero__social { justify-content: flex-start; }
+  }
+</style>
